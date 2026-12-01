@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# A newer commit on the same branch or pull request cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     strategy:
