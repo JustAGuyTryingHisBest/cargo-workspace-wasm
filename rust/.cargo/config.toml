@@ -1,0 +1,4 @@
+# The Nix host functions (`make_string`, `read_file_v2`, ...) are resolved
+# when Nix instantiates the module, so they must stay undefined at link time.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=--import-undefined"]

@@ -1,0 +1,26 @@
+[package]
+name = "cargo-workspace-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cargo_metadata = "0.23"
+cargo-platform = "0.3"
+toml = "1.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["unbounded_depth"] }
+base64 = "0.22"
+# Reading Cargo.toml out of `.crate` archives (gzip-compressed tarballs).
+flate2 = "1"
+tar = { version = "0.4", default-features = false }
+semver = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+nix-wasm-rust = { git = "https://github.com/DeterminateSystems/nix-wasm-rust", rev = "7fd8f02a9d551a62cdd0698b71f3dc8781ca89f4" }

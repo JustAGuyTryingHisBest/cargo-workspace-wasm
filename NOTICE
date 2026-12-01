@@ -1,0 +1,11 @@
+cargo-workspace-wasm
+
+This project is derived from cargo-nix-plugin
+(https://github.com/anthropics/cargo-nix-plugin), Copyright 2026 Anthropic, PBC,
+licensed under the Apache License, Version 2.0.
+
+The resolver (rust/), the Nix wrapper (lib/), the buildRustCrate
+implementation (nix/build-rust-crate/, builder/) and the test fixtures come
+from that project. The native Nix plugin and the registry index client were
+removed; the resolver now runs through Determinate Nix's builtins.wasm and
+reads registry crate manifests from their .crate archives.
